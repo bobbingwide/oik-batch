@@ -15,7 +15,7 @@
  * `
  */
  
-if ( PHP_SAPI !== "cli" ) { 
+if ( 'cli' !== call_user_func( 'php_sapi_name' ) ) {
 	die();
 }
 

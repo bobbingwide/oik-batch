@@ -334,7 +334,7 @@ function docontinue( $plugin="Press Ctrl-Break to halt" ) {
 if ( !function_exists( "oik_batch_run_me" ) ) {
 function oik_batch_run_me( $me ) {
 	$run_me = false;
-	echo PHP_SAPI;
+	echo call_user_func( 'php_sapi_name' );
 	echo PHP_EOL;
 	$included_files = get_included_files();
 	// print_r( $included_files[0] );

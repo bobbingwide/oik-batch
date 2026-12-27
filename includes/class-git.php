@@ -371,7 +371,8 @@ class Git {
 	 * @param $string
 	 */
 	function echo( $string=PHP_EOL ) {
-		if ( "cli" === php_sapi_name() ) {
+		// Keep OPcache from folding php_sapi_name() when CLI and CGI share a cache (#19).
+		if ( 'cli' === call_user_func( 'php_sapi_name' ) ) {
 			echo $string;
 			if ( $string != PHP_EOL ) {
 				echo PHP_EOL;

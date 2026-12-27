@@ -1,6 +1,6 @@
 <?php // (C) Copyright Bobbing Wide 2016
 
-if ( PHP_SAPI !== "cli" ) { 
+if ( 'cli' !== call_user_func( 'php_sapi_name' ) ) {
 	die();
 }
 

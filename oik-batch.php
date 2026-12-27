@@ -53,7 +53,9 @@ if ( !function_exists( "oik_batch_load_lib" ) ) {
  * 
  */
 function oik_batch_loaded() {
-	if ( PHP_SAPI == "cli" ) {
+	// OPcache can fold PHP_SAPI or a direct php_sapi_name() call for another SAPI (#19).
+	$sapi = call_user_func( 'php_sapi_name' );
+	if ( 'cli' === $sapi ) {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			// This is WP-CLI
 		} else {
@@ -64,7 +66,7 @@ function oik_batch_loaded() {
 			oik_batch_load_oik_boot();
 			oik_batch_simulate_wp_settings();
 			oik_batch_load_wordpress_files(); 
-			echo PHP_SAPI;
+			echo $sapi;
 			echo PHP_EOL;
 			
 			$included_files = get_included_files();
@@ -76,10 +78,8 @@ function oik_batch_loaded() {
 			echo "End cli:" . __FUNCTION__ . PHP_EOL; 
 		}
 	} else {
-		//echo PHP_SAPI;
-		//echo PHP_EOL;
 		if ( function_exists( "bw_trace2" ) ) {
-			bw_trace2( PHP_SAPI, "oik-batch loaded in WordPress environment?" );
+			bw_trace2( $sapi, "oik-batch loaded in WordPress environment?" );
 		}
 		if ( function_exists( "add_action" ) ) {
 			// if ( bw_is_wordpress() ) {
